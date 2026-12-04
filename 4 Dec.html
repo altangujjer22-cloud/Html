@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            background-color: darkturquoise;
+            text-align: center;
+            padding: 30px;
+        }
+        .a{
+            background: white;
+            width: 320px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+        input{
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            box-sizing: border-box;
+        }           
+            button{
+            background: #e87523;
+            color: white;
+            padding: 12px 20px; 
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #result{
+            margin-top: 20px;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Food Order System</h2>
+        <input type="text" id="name" placeholder="Costumer Name">
+        <input type="text" id="food" placeholder="Food Item">
+        <input type="number" id="price" placeholder="Food Price">
+        <input type="number" id="quantity" placeholder="Food Quantity">
+        <button onclick="food()">Place Order</button>
+        <h3 id="result"></h3>
+    </div>     
+    <script>
+        function food(){
+            let name= document.getElementById("name").value.trim();
+            let food= document.getElementById("food").value.trim();
+            let priceText= document.getElementById("price").value;
+            let quantityText= document.getElementById("quantity").value;
+            let price= Number(priceText);
+            let quantity= Number(quantityText);
+            if (name===""|| food===""|| priceText===""|| quantityText===""|| price<=0|| quantity<=0){
+            document.getElementById("result").innerText=
+            "Please Enter Valid Information";
+            return;            
+            }
+            let total= quantity*price;
+            let delivery= total>2000 ? 0 : 150;
+            let finalamount= total+delivery;
+            document.getElementById("result").innerHTML=
+            "<h3>Order Summary</h3>"+
+            "Costumer:" + name +
+            "<br>Food:" + food +
+            "<br>Quantity:" + quantity +
+            "<br>Food Total: Rs." + total +
+            "<br>Delivery Charges: Rs." + delivery +                                    
+            "<br><b>Final Bill: Rs." + finalamount + "</b>"
+        }
+        </script>
+</body>
+</html>
+
