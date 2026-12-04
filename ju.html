@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #fff0e5;
+            justify-content: center;
+            display: flex;
+            font-family: Arial;
+            padding: 50px;
+        }
+        .a{
+            background: white;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        input,button{
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+        }
+        button{
+            background: #e76b27;
+            color: white;
+            border: none;
+            cursor: pointer; 
+        }
+        #result{
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+     <div class="a">
+        <h2>Shooping bill Calculator</h2>
+        <input type="text" id="product" placeholder="Product Name">
+        <input type="number" id="price" placeholder="Product Price">
+        <input type="number" id="quantity" placeholder="Quantity">
+        <button onclick="calculate()">Calculate Bill</button>
+        <div id="result"></div>        
+     </div>    
+     <script>
+        function calculate(){
+            let product= document.getElementById("product").value.trim();
+            let price= Number(document.getElementById("price").value);
+            let quantity= Number(document.getElementById("quantity").value);
+            if (product===""|| document.getElementById("price").value===""|| document.getElementById("quantity").value===""|| price<= 0|| quantity<=0){
+               document.getElementById("result").innerText=
+                "Please Enter Valid Information.";
+                 return;         
+            }            
+            let total= price*quantity;
+            let discount=total>5000 ? total*0.10: 0;
+            let finalamount= total-discount;
+            let messages= total>5000 ?"Congralucation! You Recive 10% discount" : "No Discount Available";
+            document.getElementById("result").innerHTML=
+            "<h3>Shooping Bill</h3>"+
+            "Product:"+ product+
+            "<br>Price: Rs." + price +
+            "<br>Quantity:" + quantity+
+            "<br>Total: Rs." + total+
+            "<br>Discount: Rs" + discount+
+            "<br>Final Amount: Rs" + finalamount+
+            "<br><b>" + messages + "</b>";     
+        }
+     </script>
+</body>
+</html>
