@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #ffe4f0;
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+        }
+        .a{
+            background: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+        input,button{
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+        button{
+            background: #ea4393;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h3{
+            color: #e84393;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+    <h2>🎁 Birthday Surprise</h2>
+    <input type="text" id="name" placeholder="Friends Name">
+    <input type="number" id="age" placeholder="Friend Age">
+    <button onclick="surprise()">Generates Surprise</button>
+    <h3 id="result"></h3>
+    </div>
+    <script>
+        function surprise(){
+            let name= document.getElementById("name").value.trim();
+            let age= Number(document.getElementById("age").value);
+            if (name===""|| age<=0){
+                document.getElementById("result").innerHTML=
+                "Please Enter Valid Detail";
+                return;
+            }
+            let uppername= name.toUpperCase();
+            let wish= ("HAPPY BIRTHDAY " + uppername + "!🎂").repeat(3);
+            let message;
+            if (age<18){
+                message="Enjoy Your Years";
+            }
+            else if(age<30){
+                message="Your Best Adventure are Ahead";
+            }
+            else{message="Wishing you happiness and sucess";    
+            }
+            document.getElementById("result").innerHTML=
+            wish + "<br><br>Age:" + age +
+            "<br>" + message;
+        }
+    </script>
+</body>
+</html>
