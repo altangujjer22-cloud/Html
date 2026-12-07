@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #17172b;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        .a{
+            background: #29204a;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 15px;
+        }
+        input,button{
+            padding: 12px;
+            margin: 8px;
+            width: 85%;
+            border: none;
+            border-radius: 7px;
+        }
+        button{
+            background: #8b5cf6;
+            color: white;
+            cursor: pointer;
+        }
+        #result{
+            background: #a5f3fc;
+        }
+        
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Gaming Profile</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="number" id="age" placeholder="Enter Age">
+        <input type="text" id="game" placeholder="Enter Favorite Game">
+        <button onclick="generate()">Create Profile</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+        function generate(){
+            let name= document.getElementById("name").value.trim();
+            let age= Number(document.getElementById("age").value);
+            let game= document.getElementById("game").value;
+            if (name===""||game===""||age<=0){
+                document.getElementById("result").innerHTML=
+                "Please Enter Valid Information";
+                return;
+            }
+            let uppername= name.toUpperCase();
+            let status= age>=18 ? "Adultplayer": "Junierplayer";
+            document.getElementById("result").innerHTML=
+            "Welcome" + uppername + "!<br>" +
+            "Your Game:" + game + "<br>" +
+            "Name Characters:" + name.length + "<br>"
+            + "Category:" + status;
+        }
+        </script>
+        <div class="b">
+             <h2>Mobile Checker📱</h2>
+             <input type="text" id="mobile" placeholder="Enter Mobile Number">
+             <button onclick="checkMobile()">Check</button>
+             <h3 id="output"></h3> 
+        </div>
+        <script>
+            function  checkMobile(){
+                let mobile= document.getElementById("mobile").value.trim();
+                if (mobile.startsWith("03") && mobile.length===11 && /^\d+$/.test(mobile)){
+                    document.getElementById("output").innerHTML=
+                    "Valid Number!<br>LastNumber:" + mobile.slice(-4);
+                }
+                else{document.getElementById("output").innerHTML="Invalid Number!";}
+            }
+            </script>
+</body>
+</html>
