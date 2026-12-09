@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e9e5ff;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+        .a{
+            background: white;
+            padding: 25px;
+            width: 220px;
+            margin: auto;
+            border-radius: 15px;
+        }
+        select,button{
+            margin: 10px;
+            padding: 10px;
+            width: 85%;
+        }
+        button{
+            background: #6143b5;
+            color: white;
+            border: none;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Mobile Data Package Selector📱</h2>
+        <select id="Package">
+          <option value="">Select Package</option>
+          <option value="1">1GB Rs: 100</option>          
+          <option value="2">5GB Rs: 300</option>
+          <option value="3">10GB Rs: 500</option>                    
+        </select>
+        <button onclick="buy()">Buy Package</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+         const networkName= "Fast Network";
+         let balance= 1000;
+         function buy(){
+            let choice= document.getElementById("Package").value;
+            let price= 0;
+            if (choice==="1"){
+                let packagename= "1GB Pakage";
+                price= 100;
+            }
+            else if(choice==="2"){
+                 let packagename="5GB Pakage";
+                price= 300;               
+            }
+            else if(choice==="3"){
+                let packagename= "10GB Pakage";
+                price= 500;                
+            }
+            else {document.getElementById("result").innerHTML=
+                "Please Select a Package!";
+                return;
+            }
+            if (balance>=price){
+                balance= balance-price;
+                document.getElementById("result").innerHTML=
+                networkName + 
+                "<br>Package Purchase Sucessfully!" +
+                "<br> Remaining Balance: Rs." + balance;
+            }
+            else{
+                document.getElementById("result").innerHTML=
+                "You dont have balance";
+            }
+         }
+     </script>
+</body>
+</html>

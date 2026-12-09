@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e2f5f2;
+            text-align: center;
+            font-family: Arial;
+            padding: 30px;
+        }    
+        .a{
+            background: white;
+            width: 320px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input,button{
+            padding: 10x;
+            margin: 10px;
+        }
+        button{
+            background: teal;
+            color: white;
+            border: none;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Airport Baggage Weight Checker✈️</h2>
+        <input type="text" id="name" placeholder="Passenger Name">
+        <input type="number" id="weight" placeholder="Luggage Weight(kg)">
+        <button onclick="checkBaggage()">Check Weight</button>
+        <h3 id="result"></h3>   
+    </div>
+    <script>
+        const Airlinename= "Qatar Air Line";
+        function checkBaggage(){
+            let name= document.getElementById("name").value;
+            let weight= Number(document.getElementById("weight").value);
+            if (weight>20){
+                let extraweight= weight-20;
+                document.getElementById("result").innerHTML=
+                "Airline:" + Airlinename + 
+                "<br>Passenger:" + name +
+                "<br>Extra Weight:" + extraweight + "Kg" +
+                "<br>⚠️Please Reduce Your Luggage!";
+            }
+            else if (weight>=0 && weight<=20){
+                let Message= "✅Your Luggage is Allowed!";
+                document.getElementById("result").innerHTML=
+                "Airline:" + Airlinename +
+                "<br>Passenger:" + name +
+                "<br>" + Message;
+            }
+            else{
+                document.getElementById("result").innerHTML=
+                "Please Enter Valid Weight!";
+            }
+        }
+    </script> 
+</body>
+</html>
