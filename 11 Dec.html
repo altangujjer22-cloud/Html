@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #202b27;
+            color: white;
+            font-family: Helvetica;
+            text-align: center;
+            padding: 30px;
+        }
+        .a{
+            background: #35443c;
+            padding: 25px;
+            width: 320px;
+            margin: auto;
+            border-radius: 15px;
+        }
+        button{
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        </style>
+</head>
+<body>
+<div class="box">
+    <h2>🧟 Zombie Survival</h2>
+    <h3 id="health">Health: 100 ❤️</h3>
+
+    <button onclick="fight()">⚔️ Fight</button>
+    <button onclick="escape()">🏃 Escape</button>
+
+    <h3 id="result">A zombie is coming!</h3>
+</div>
+
+<script>
+    // Global Scope
+    const gameName = "Zombie Survival";
+    let playerHealth = 100;
+
+    function fight() {
+
+        // Function Scope
+        let damage = 30;
+
+        if (playerHealth > 0) {
+
+            playerHealth = playerHealth - damage;
+
+            let message = "You fought the zombie! 🧟";
+
+            if (playerHealth <= 0) {
+                message = "💀 Game Over!";
+            }
+
+            document.getElementById("result").innerHTML =
+                message;
+
+        } else {
+            document.getElementById("result").innerHTML =
+                "You are already defeated!";
+        }
+
+        document.getElementById("health").innerHTML =
+            "Health: " + playerHealth + " ❤️";
+    }
+
+    function escape() {
+
+        if (playerHealth > 0) {
+
+            let message = "🏃 You escaped safely!";
+
+            document.getElementById("result").innerHTML =
+                message;
+
+        } else {
+
+            document.getElementById("result").innerHTML =
+                "Game Over!";
+        }
+    }
+</script>
+<div class="b">
+    <h2>🚗Car Parking</h2>
+    <h3 id="space">Empty Space:3</h3>
+    <button onclick="park()">Park Car</button>
+    <h3 id="Result"></h3>
+</div>
+<script>
+    let space= 3;
+    function park(){
+        if (space>0){
+            space--;
+            document.getElementById("Result").innerHTML=
+            "Car Parks Sucessfully!";
+        }
+        else{
+            document.getElementById("Result").innerHTML=
+            "Parking Sucessfull❌";
+        }
+        document.getElementById("space").innerHTML=
+        "Empty Space: " + space;
+    }
+</script>
+</body>
+</html>
