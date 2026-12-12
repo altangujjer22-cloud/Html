@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e6f46f;
+            text-align: center;
+            font-family: sans-serif;
+            padding: 30px;            
+        }
+        .a{
+            background: white;
+            padding: 25px;
+            width: 300px;
+            margin: auto;
+            border-radius: 15px;
+        }
+        button,input{
+            margin: 10px;
+            padding: 10px;
+        }
+        button{
+            background: #608b69;
+            color: white;
+            border: none;
+        }
+        .b{
+            background-color: white;
+            padding: 25px;
+            width: 320px;
+            margin: auto;
+            border-radius: 15px;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+      <h2>Secret Locker🔐</h2>
+      <input type="password" id="pin" placeholder="Enter PIN">
+      <button onclick="unlock()">Unlock</button>
+      <h3 id="result"></h3>
+      </div>
+      <script>
+        const correctPin= "1234";
+        function unlock(){
+            let enterpin= document.getElementById("pin").value;
+            if(enterpin=== correctPin){
+                let secretMessage= "Your Secret Code is family❤️";
+                document.getElementById("result").innerHTML= secretMessage;
+            }
+            else{
+                document.getElementById("result").innerHTML=
+                "❌Incorrect PIN! Try Again";
+            }
+        }
+        </script>
+        <br>
+        <br>
+        <br>
+        <div class="b">
+            <h2>Game Hunt</h2>
+            <input type="text" id="player" placeholder="Enter Name">
+            <input type="number" id="guess" placeholder="Guess Number(1-5)">
+            <button onclick="play()">Find Number</button>
+            <h3 id="Result"></h3>
+        </div>
+        <script>
+            const gameTitle= "Game Hunt";
+            const number= 3;
+            function play(){
+                let player= document.getElementById("player").value;
+                let guess= Number(document.getElementById("guess").value);
+                if (player===""||guess<1|| guess>5){
+                    document.getElementById("Result").innerHTML=
+                    "Enter Your Name and Number From 1 to 5!"
+                }
+                else if(guess===number){
+                    let winningmessage= "Congratulations! You Found The Number";
+                    document.getElementById("Result").innerHTML=
+                    gameTitle +
+                    "<br>Player: " + player +
+                    "<br>" + winningmessage;
+                }
+                else{
+                    let losingMessage= "😢Try Again";
+                    document.getElementById("Result").innerHTML=
+                    gameTitle +
+                    "<br>Player: " + player +
+                    "<br>" + losingMessage;                    
+                }
+            }
+            </script>
+</body>
+</html>
+
