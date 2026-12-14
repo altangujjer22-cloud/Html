@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+           background: #dff6ff;
+           text-align: center;
+           font-family: Arial;
+           padding: 50px; 
+        }
+        .a{
+            background-color: white;
+            padding: 30px;
+            margin: auto;
+            max-width: 350px;
+            border-radius: 15px;
+        }
+        select,button{
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🌤️Weather App</h2>
+        <input type="text" id="city" placeholder="Enter Your City">
+        <select id="weather">
+            <option value="">Select Weather</option>
+            <option value="Sunny">Sunny</option>
+            <option value="Rainy">Rainy</option>
+            <option value="Cloudy">Cloudy</option>
+            <option value="Snowy">Snowy</option>
+        </select>
+        <button onclick="check()">Check Weather</button>
+       <button onclick="restart()">Restart</button>
+        <h3 id="result"></h3>
+        </div>
+        <script>
+            function check(){
+                let weather= document.getElementById("weather").value;
+                let message= "";
+                switch (weather){
+                    case "Sunny": 
+                    message= "☀️Wear Sunglasses";    
+                    break;
+                    case "Rainy":
+                    message= "🌧️Take Your Umbrella";
+                    break;
+                    case "Cloudy":
+                    message= "☁️Enjoy the Cool Weather";
+                    break;
+                    case "Snowy":
+                    message= "❄️Wear Warm Cloths"; 
+                    break;
+                    default:
+                    message= "Please Select Weather";       
+                }
+                document.getElementById("result").innerText= message;
+            }
+            function restart(){
+                document.getElementById("city").value= "";
+                document.getElementById("weather").value= "";
+                document.getElementById("result").innerHTML= "";                
+            }
+            </script>
+</body>
+</html>
+
