@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #dff5ef;
+            font-family: Arial;
+            text-align: center;
+            padding: 70px;
+        }
+        .a{
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #a8d5c8;
+        }
+        h2{
+            color: #087e69;
+        }
+        select{
+            width: 90%;
+            padding: 12px;
+            margin: 15px;
+            border: 2px solid #9ed8c9;
+            border-radius: 8px;
+        }
+        button{
+            background: #087e69;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #055b4c;
+        }
+        #result{
+            color: #087e69;
+            margin-top: 25px;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🏧 Welcome to ATM</h2>
+        <select id="operation">
+            <option value="balance">Check Balance</option>
+            <option value="deposit">Deposit</option>
+            <option value="Withdraw">Withdraw</option>            
+            </select>
+            <button onclick="execute()">Execute</button>
+            <h3 id="result"></h3>
+    </div>
+    <script>
+        let balance= 5000;
+        function execute(){
+         let operation= document.getElementById("operation").value;
+         let result= "";
+         switch(operation){
+            case "balance":
+            result= "Your Balance: Rs. " + balance;
+            break;
+            case "deposit":
+            balance= balance + 1000;
+            result= "Rs. 1000 Deposited! Balance : Rs. " + balance;
+            break;
+            case "Withdraw":
+            balance= balance-500;
+            result= "Rs. 500 withdrawn! Balane : Rs. " + balance;
+            break;
+            default: 
+            result= "Invalid Operation!";
+         }
+         document.getElementById("result").innerText= result;
+        }
+    </script>
+
+</body>
+</html>
