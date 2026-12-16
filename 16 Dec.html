@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e9f2f7;
+            font-family: Arial;
+            text-align: center;
+            padding: 70px;
+        }
+        .a{
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #b5c9d6;
+        }
+        h2{
+            color: #183b56;
+        }
+        select{
+            width: 90%;
+            padding: 12px;
+            margin: 15px;
+            border: 2px solid #b5c9d6;
+            border-radius: 8px;
+        }
+        button{
+            background: #183b56;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #32678b;
+        }
+        #result{
+            margin-top: 25px;
+            color: #183b56;
+        }
+        .b{
+             background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #b5c9d6;           
+        }
+        #Result{
+            margin-top: 25px;
+            color: #183b56;            
+        }
+        .c{
+             background: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #b5c9d6;           
+        }
+        #Result{
+            margin-top: 25px;
+            color: #183b56;            
+        }        
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🚦 Traffic Lights</h2>
+        <select id="light">
+           <option value="red">Red</option>
+           <option value="yellow">Yellow</option>
+           <option value="green">Green</option>                      
+        </select>
+        <button onclick="check()">Check Signal</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+        function check(){
+            let light= document.getElementById("light").value;
+            let result= "";
+            switch (light){
+                case "red":
+                result= "🛑Stop";
+                break;
+                case "yellow":
+                result= "⚠️Get Ready!";
+                break;
+                case "green":
+                result= "🟢Go";
+                break;
+                default:
+                result= "Invalid Signal";                                     
+            }
+            document.getElementById("result").innerText= result;
+        }
+        </script>
+        <br>
+        <br>
+        <div class="b">
+            <h2>🎵What's Your Mood?</h2>
+            <select id="mood">
+                <option value="happy">Happy</option>
+                <option value="sad">Sad</option>
+                <option value="relaxed">Relaxed</option>                                
+                <option value="energatic">Energatic</option>
+            </select>
+            <button onclick="find()">Find Music</button>
+            <h3 id="Result"></h3>
+        </div>
+        <script>
+            function find(){
+                let mood= document.getElementById("mood").value;
+                let Result= "";
+                switch(mood){
+                    case "happy":
+                    Result= "😊Listen to Happy Pop Music";
+                    break; 
+                    case "sad":
+                    Result= "💜Listen to Soft Music";
+                    break;                        
+                    case "relaxed":
+                    Result= "🌿Listen to Calm Music";
+                    break;    
+                    case "energatic":
+                    Result= "🔥Listen to Workout Music";
+                    break;                                 
+                    default:
+                    Result= "Mood Not Found";                                      
+                }
+                document.getElementById("Result").innerHTML=Result;
+            }
+            </script>
+            <br>
+            <br>
+            <div class="c">
+                <h2>Choose Your Ice Cream Flavour</h2>
+                <select id="flavour">
+                    <option value="Chocolate">Chocolate</option>
+                    <option value="Vanilla">Vanilla</option>
+                    <option value="Stawberry">Stawberry</option>                    
+                </select>
+                <button onclick="show()">Show Flavour</button>
+                <h3 id="output"></h3>
+            </div>
+            <script>
+                function show(){
+                    let flavour= document.getElementById("flavour").value;
+                    let output= "";
+                    switch(flavour){
+                        case "Chocolate":
+                        output= "🍫Here Is Your Chocolate Flavour";
+                        break;
+                        case "Vanilla":
+                        output= "🍦Here Is Your Vanilla Flavour";
+                        break;
+                        case "Stawberry":
+                        output= "🍓Here Is Your Stawberry Flavour";
+                        break;       
+                        default:
+                        output= "Flavour Not Found";                                             
+                    }
+                    document.getElementById("output").innerText= output;
+                }
+                </script>
+</body>
+</html>
+
