@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: #fff8e1;
+            padding: 50px;
+            text-align: center;
+        }
+        .a,.b,.c{
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 13px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+        h2{
+            color: #f9a825;
+        }
+        .status{
+            color: #555;
+            margin: 20px;
+        }
+        button{
+            background: #ffb300;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background: #f57f17;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Light Controller 💡</h2>
+        <h3 id="output">Light Off</h3>
+        <button onclick="on()">Turn On</button>
+    </div>
+    <script>
+        let lightStatus= "Off";
+        function on(){
+            let messages= "Light is ON";
+            let status= "ON";
+            document.getElementById("output").innerText=messages;            
+        }
+    </script>
+    <br>
+    <br>
+    <div class="b">
+        <h2>Internet Speed Checker</h2>
+        <input type="number" id="speed" class="Speed Input" placeholder="Input Speed(Mbps)">
+        <br>
+        <br>
+        <button onclick="speed()">Check Speed</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+        function speed(){
+            let input= document.getElementById("speed").value;
+            let Speed= Number(input);
+            let result;
+            if(input===""||speed<0){
+                result= "Invalid Speed!"; 
+            }
+            else if(Speed >=100){
+            result= "Excellent";
+            }
+            else if(Speed >=50){
+            result= "Good";
+            }            
+            else if(Speed >=20){
+            result= "Slow";
+            }            
+            else{
+                result= "Very Slow";
+            }
+            document.getElementById("result").innerHTML=result;
+        }
+    </script>
+    <br>
+    <br>
+    <div class="c">
+        <h2>Traffic Signal</h2>
+        <input type="text" id="color" class="color input" placeholder="Enter Signal Color">
+        <br>
+        <br>
+        <button onclick="check()">Check Signal</button>
+        <h3 id="Result"></h3>
+    </div>
+    <script>
+        function check(){
+            let color= document.getElementById("color").value.trim().toLowerCase();
+            let messages;
+            switch(color){
+                case "red":
+                    messages= "Stop!";
+                break;
+                case "yellow":
+                    messages= "Get Ready!";
+                break;
+                case "green":
+                    messages= "Go!";
+                break;           
+                default:
+                    messages= "Invalid Signal!";                         
+            }
+             document.getElementById("Result").innerHTML= messages;
+        }
+    </script>
+</body>
+</html>
+
