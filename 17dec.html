@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: lightblue;
+            font-family: Arial;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+        }
+        .a{
+            background: lightgreen;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightsalmon;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: aquamarine;
+        }
+        .b{
+            background: lightseagreen;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightpink;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: lightcoral;
+        }    
+        .c{
+            background: lightskyblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightgreen;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: lightyellow;
+        }  
+        .d{
+            background: lightskyblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightcoral;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: lightsalmon;
+        } 
+        .e{
+            background: lightskyblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightgoldenrodyellow;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: lightsalmon;
+        }    
+        .f{
+            background: lightskyblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightgoldenrodyellow;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: lightsalmon;
+        }  
+        .g{
+            background: lightskyblue;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            max-width: 350px;
+            margin: auto;
+            box-sizing: border-box;
+            box-shadow: 0 12px 25px lightgoldenrodyellow;
+        }
+        button{
+            background-color: white;
+            padding: 10px 20px;
+        }
+        button:hover{
+            background-color: rgba(85, 167, 18, 0.795);
+        }                                                 
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Game Score 🎮</h2>
+        <h3 id="result">Score 0</h3>
+        <button onclick="update()">Update Score</button>
+    </div>
+    <script>
+        let score= 0;
+        function update(){
+            score= score + 10;
+            document.getElementById("result").innerText=
+            "Your Score:" + score;  
+        }
+        </script>
+        <br>
+        <br>
+        <div class="b">
+            <h2>Shopping Cart</h2>
+            <button onclick="bill()">Calculate Bill</button>
+            <h3 id="Result"></h3>
+        </div>
+        <script>
+            function bill(){
+               let price= 250;
+               let quantity= 5;
+               let total= price*quantity;
+               document.getElementById("Result").innerText=
+               "Total Bill: Rs. " +total;
+            }
+            </script>
+            <br>
+            <br>
+            <div class="c">
+                <h2>Student Information</h2>
+                <h3 id="output"></h3>
+            </div>
+            <script>
+                let studentName= "Ali"
+                if(true){
+                    let marks= 90;
+                    document.getElementById("output").innerText=
+                    studentName + " scored " + marks;
+                }
+                console.log(studentName);
+                
+            </script>
+            <br>
+            <br>
+            <div class="d">
+                <h2>Movie Ticket Eligibility</h2>
+                <input type="number" id="age" placeholder="Enter Your Age">
+                <br>
+                <br>
+                <button onclick="check()">Check</button>
+                <h3 id="Output"></h3>
+            </div>
+                    <script>
+                        function check(){
+                        let age= Number(document.getElementById("age").value);
+                        if(age>=18 && age>0){
+                            document.getElementById("Output").innerHTML=
+                            "You Can Watch This Movie";
+                        }
+                    }
+                    </script>
+                    <br>
+                    <br>
+                    <div class="e">
+                        <h2>Shopping Discount</h2>
+                        <input type="number" id="num" placeholder="Enter Your Shopping Price">
+                        <br>
+                        <br>
+                        <button onclick="on()">click</button>
+                        <h3 id="result"></h3>
+                    </div>
+                    <script>
+                        function on(){
+                            let amount= Number(document.getElementById("num").value);
+                            if(amount>=2000){
+                                document.getElementById("result").innerHTML=
+                                "Congratulation Free Delivery";
+                            }
+                            else{
+                                document.getElementById("result").innerHTML=
+                                "Delivery Charges Applied";                                
+                            }
+                        }
+                        </script>
+                        <br>
+                        <br>
+                        <div class="f">
+                            <h2>Electricity Bill Calculator</h2>
+                            <input type="number" id="bill" placeholder="Enter Your Units">
+                            <button onclick="unit()">Check</button>
+                            <h3 id="show"></h3>
+                        </div>
+                        <script>
+                            function unit(){
+                                let unit= Number(document.getElementById("bill").value);
+                                if(unit<=0|| document.getElementById("bill").value===""){
+                                    show.innerHTML="Enter Valid Amount";
+                                }
+                              else if(unit>=300){
+                                    show.innerHTML="High Usage.";
+                                }
+                              else if(unit>=200){
+                                    show.innerHTML="Medium Usage.";
+                                }
+                              else if(unit>=100){
+                                    show.innerHTML="Normal Usage.";
+                                }                                
+                              else{
+                                    show.innerHTML="Low Usage.";
+                                }
+                            }
+                        </script>
+                        <br>
+                        <br>
+                        <div class="g">
+                            <h2>Food Ordering System</h2>
+                            <select id="food">
+                                <option value="">Select</option>
+                                <option value="Pizza">Pizza</option>
+                                <option value="Sandwich">Sandwich</option>
+                                <option value="Burger">Burger</option>
+                            </select>
+                            <button onclick="Show()">Check</button>
+                            <h3 id="display"></h3>
+                        </div>
+                        <script>
+                            function Show(){
+                                let food= document.getElementById("food").value;
+                                switch(food){
+                                    case "Pizza":
+                                    display.innerHTML= "Pizza Price. 1400";
+                                    break;
+                                    case "Sandwich":
+                                    display.innerHTML= "Sandwich Price. 300";
+                                    break;                              
+                                    case "Burger":
+                                    display.innerHTML= "Burger Price. 250";
+                                    break;                                
+                                    default:
+                                    disply.innerHTML= "Please Select a food Item";             
+                                }
+                            }
+                        </script>
+</body>
+</html>
