@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: #e8e5ff;
+            text-align: center;
+            padding: 30px;
+        }
+        .a{
+            background: white;
+            width: 350px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #aaa;
+        }
+        input{
+            padding: 10px;
+            width: 85%;
+            margin: 10px;
+        }
+        button{
+            background: #6842c2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        li{
+            background: #eeeaff;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Game Inventory</h2>
+        <input type="text" id="item" placeholder="Enter New Item">
+        <button onclick="add()">Add Item</button>
+        <h3>My Items</h3>
+        <ul id="list"></ul>
+    </div>
+    <script>
+        let Inventory= ["RPG","Dirt","Sniper"];
+        function Showitem(){
+          let output= "";
+          for(let i= 0; i<Inventory.length; i++){
+            output+="<li>" + Inventory[i] + "</li>"
+          }
+          document.getElementById("list").innerHTML=output;
+        }
+        function add(){
+         let item= document.getElementById("item").value.trim();
+         if (item===""){
+            alert("Please Enter Item");
+            return;
+         }
+         Inventory.push(item);
+         document.getElementById("item").value="";
+         Showitem();
+        }
+        Showitem();
+    </script>
+</body>
+</html>
