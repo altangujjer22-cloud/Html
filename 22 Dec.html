@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+            background: #e3f5ed;
+        }
+        .a{
+            background: white;
+            max-width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input{
+            padding: 10px;
+            margin: 10px;
+            width: 85%;
+        }
+        button{
+            padding: 10px 15px;
+            background: #15966c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        li{
+            padding: 10px;
+            background: #e3f5ed;
+            margin: 8px;
+        }
+        ul{
+            padding: 0;
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🛒Shopping Cart Manager</h2>
+        <input type="text" id="product" placeholder="Enter product Name">
+        <button onclick="add()">Add Product</button>
+        <button onclick="remove()">Remove Last</button>
+        <h3>My Cart</h3>
+        <ul id="list"></ul>
+    </div>
+    <script>
+        let cart= ["Shoes", "Watch","Bags"];
+        function show(){
+            let output= "";
+            for(let i=0; i < cart.length; i++){
+                output+="<li>"+cart[i]+"</li>";
+            }
+            document.getElementById("list").innerHTML=output;
+        }
+        function add(){
+            let product= document.getElementById("product").value.trim();
+            if(product===""){
+                alert("Enter Product Name");
+                return;
+            }
+            cart.push(product);
+            document.getElementById("product").value="";
+            show();
+        }
+        function remove(){
+            if(cart.length===0){
+              alert("Cart is Already Empty");
+              return;
+            }
+            cart.pop();
+            show();
+        }
+        show();
+    </script>
+</body>
+</html>
+
