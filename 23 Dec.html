@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            padding: 30px;
+            background: #f4e8dc;
+        }
+        .a,.b{
+            background: white;
+            max-width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input{
+            padding: 10px;
+            width: 85%;
+            margin: 10px;
+        }
+        button{
+            background: #94613b;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        li{
+            background: #f4eadc;
+            padding: 10px;
+            margin: 8px;
+        }
+        ul{
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>📚 Library Book Manager</h2>
+        <input type="text" id="book" placeholder="Enter Book Name">
+        <button onclick="add()">Add First</button>
+        <button onclick="remove()">Remove First</button>
+        <ul id="list"></ul>
+    </div>
+    <script>
+        let books= ["Harry Potter","The Jungle Book","Urdu"];
+        function show(){
+            let output= "";
+            for(let i=0;i< books.length; i++){
+                output+="<li> "+ books[i]+"</li>"; 
+            }
+            document.getElementById("list").innerHTML=output;
+        }
+        function add(){
+            let book= document.getElementById("book").value.trim();
+            if(book===""){
+                alert("Enter Book Name");
+                return;
+            }
+            books.unshift(book);
+            document.getElementById("book").value="";
+            show();
+        }
+        function remove(){
+            if(books.length===0){
+                alert("No Books Available");
+                return;
+            }
+            books.shift();
+            show();
+        }
+        show();
+
+    </script>
+    <br>
+    <br>
+    <div class="b">
+        <h2>🍕 Favorite Food List</h2>
+        <input type="text" id="food" placeholder="Enter Your Favorite Food">
+        <button onclick="food()">Add Food</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+        let foods= ["Pizza","Burger"];
+        function food(){
+            let food= document.getElementById("food").value;
+            foods.push(food);
+            document.getElementById("result").innerHTML= foods.join(", ");
+        }
+    </script>
+</body>
+</html>
+
