@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      body{
+        background: #e6e6ff;
+        font-family: Arial;
+        text-align: center;
+        padding: 50px;
+      }
+      .a,.b,.c{
+        background: white;
+        width: 320px;
+        margin: auto;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px #aaa;    
+      }
+      h2{
+        color: #6339a5;
+      }
+      button{
+        background: #6339a5;
+        padding: 10px;
+        color: white;
+        margin: 5px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #result{
+        color: #6339a5;
+      }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>👽 Alien Guest List</h2>
+        <p id="guest"></p>
+        <button onclick="add()">Add VIP</button>
+        <button onclick="remove()">Remove Guest</button>
+    </div>
+    <script>
+        let guest=["Leo","Tommy","Rokey"];
+        function display(){
+            document.getElementById("guest").innerHTML= guest.join(", ");
+        }
+        function add(){
+            guest.unshift("King Alien");
+            display();
+        }
+        function remove(){
+            guest.shift();
+            display();
+        }
+        display();
+        </script>
+        <br>
+        <br>
+        <div class="b">
+            <h2>🕵️ Detective Evidence Board</h2>
+            <input type="text" id="clue" placeholder="Enter a New Clue">
+            <button onclick="addclue()">Add</button>
+            <input type="text" id="search" placeholder="Search a Clue">
+            <button onclick="searchclue()">Search</button>
+            <h3>Evidence List:</h3>
+            <p id="list"></p>
+            <h3 id="result"></h3>
+        </div>
+        <script>
+            let clues=["Foot Prints","Keys","Red Shirt"];
+            function displayclue(){
+               document.getElementById("list").innerHTML=clues.join(", ");
+            }
+            function addclue(){
+                let clue= document.getElementById("clue").value.trim();
+                if(clue !=""){
+                    clues.push(clue);
+                    displayclues();
+                    document.getElementById("clue").value=""                
+                }
+            }
+             function searchclue(){
+                let search= document.getElementById("search").value.trim();
+                if(clues.includes(search)){
+                    document.getElementById("result").innerHTML="Clue Found";
+                }
+                else{
+                    document.getElementById("result").innerHTML="Clue Not Found";                    
+                }
+             }
+             displayclue();
+        </script>
+        <br>
+        <br>
+        <div class="c">
+            <h2>🧟 Monster Name Generator</h2>
+            <div id="monster">Your Monster?</div>
+            <button onclick="generate()">Generate Monster</button>
+        </div>
+        <script>
+            let firstNames=["Shadow","Dark","Fire","Gracy"];
+            let lastNames=["Beast","Dragon","Ghost","Monster"];
+            function generate(){
+                let first= Math.floor(Math.random()*firstNames.length);
+                let last= Math.floor(Math.random()*lastNames.length);                
+                document.getElementById("monster").innerHTML=
+                firstNames[first]+ " "+ lastNames[last];
+            }
+        </script>
+</body>
+</html>
+
