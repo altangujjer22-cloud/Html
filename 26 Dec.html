@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            background: #fce4ec;
+            padding: 50px;
+        }
+        .a,.b,.c,.d{
+            background: white;
+            padding: 30px;
+            width: 250px;
+            margin: auto;
+            border-radius: 15px;
+            box-sizing: 0 4px 10px #ccc;
+        }
+        button{
+            background: hotpink;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+        }
+        input{
+            padding: 10px;
+            margin: 5px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🎁 Mystery Box</h2>
+        <button onclick="openbox()">Open Box</button>
+        <p id="result"></p>
+    </div>
+    <script>
+        let gift=["Watch","Chocolate","Toy Car"]
+        function openbox(){
+            if(gift.length>0){
+            document.getElementById("result").innerHTML= gift.pop();
+            }     
+            else{
+                document.getElementById("result").innerHTML= "BoxEmpty";
+            }
+        }
+    </script>
+    <br>
+    <br>
+   <div class="b">
+    <h2>Color List</h2>
+    <input id="color" placeholder="Enter Color">
+    <button onclick="addcolor()">Add</button>
+    <p id="Result"></p>
+   </div> 
+   <script>
+      let colors= ["Red","Blue","Yellow","Green"];
+      function addcolor(){
+         let c= document.getElementById("color").value;
+         if(c !== ""){
+            colors.push(c);
+            document.getElementById("Result").innerHTML=
+            colors + "<br>Total: " + colors.length;
+         }
+      }
+   </script>
+   <br>
+   <br>
+   <div class="c">
+    <h2>🕵️ Secret Number Finder<h2>
+   <input type="number" id="num" placeholder="Guess Number">
+   <button onclick="check()">Check</button>
+   <p id="output"></p>
+    </div>
+    <script>
+        let numbers= ["5","45","75","100"];
+        function check(){
+            let n= Number(document.getElementById("num").value);
+            if(numbers.includes(n)){
+                document.getElementById("output").innerHTML="Found!";
+            }
+            else{
+                document.getElementById("output").innerHTML= "Not Found!";
+            }
+        }
+    </script>
+     <br>
+     <br>
+    <div class="d">
+        <h2>🐶 Pet Queue</h2>
+        <button onclick="Addpet()">Add Pet</button>
+        <button onclick="Nextpet()">Next Pet</button>
+        <p id="display"></p>
+    </div>
+    <script>
+        let pets= ["Dog","Cat","Rabbit"];
+         function show(){
+            document.getElementById("display").innerHTML=pets;
+         }        
+        function Addpet(){
+            pets.unshift("Parrot");
+            show();
+        }
+        function Nextpet(){
+            pets.shift();
+            show();
+        }
+    </script>
+</body>
+</html>
+
