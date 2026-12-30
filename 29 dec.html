@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: #e8e5ff;
+            text-align: center;
+        }
+        .a,.b,.c{
+            background: white;
+            padding: 25px;
+            width: 280px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow:  0 4px 10px #aaa; 
+        }
+        h2{
+            color: purple;
+        }
+  input,button{
+    padding: 10px;
+    margin: 8px;
+    border-radius: 6px;
+  }      
+  button{
+    background: purple;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🎮Player Card</h2>
+        <p id="result"></p>
+    </div>
+    <script>
+        let player= {
+            name: "Ali",
+            game: "PUBG",
+            level: 1,
+            health: 100
+        };
+        document.getElementById("result").innerHTML=
+          "Name: " + player.name + "<br>"+
+          "Game: " + player.game + "<br>"+
+          "Level: " + player.level + "<br>"+
+          "Health: " + player.health;                              
+       </script>
+       
+       <div class="b">
+        <h2>Product Store</h2>
+        <input type="number" id="price" placeholder="Enter New Price">
+        <button onclick="update()">Update Price</button>
+        <p id="Result"></p>
+       </div>
+       <script>
+        let product={
+            name: "Mobile Phone",
+            price: 65000,
+            brand: "Samsung"
+        };
+        function update(){
+            let NewPrice= Number(document.getElementById("price").value);
+            if(NewPrice<=0){
+               document.getElementById("Result").innerHTML=
+               "Please Enter Valid Price";
+               return;
+            }
+          product.price=NewPrice;
+          document.getElementById("Result").innerHTML=
+          "Product: " + product.name +"<br>" +
+          "Brand: " + product.brand +"<br>" +
+          "Updated Price: Rs. " + product.price;         
+        }
+       </script>
+       
+       <div class="c">
+        <h2>🐾My Virtual Pet</h2>
+        <h3>🐶Leo</h3>
+        <button onclick="feed()">🍖Feed</button>
+        <button onclick="play()">🎾Play</button>
+        <p id="output"></p>
+       </div>
+       <script>
+        let pet={
+            name: "Leo",
+            happiness: 50,
+            energy: 50
+        };
+        function ShowPet(){
+            document.getElementById("output").innerHTML=
+            "Name: " + pet.name + "<br>" +
+            "Happiness: " + pet.happiness + "<br>" +
+            "Energy: " + pet.energy;
+        }
+        function feed(){
+            pet.energy += 10;
+            if(pet.energy > 100){
+                pet.energy=100;
+            }
+            ShowPet();
+        }
+        function play(){
+            pet.happiness += 10;
+            pet.energy -= 5;
+            if(pet.happiness > 100){
+                pet.happiness=100;
+            }
+            if(pet.energy < 0){
+                pet.energy=0;
+            }
+            ShowPet();
+        }
+       </script>
+</body>
+</html>
