@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: #e3f2fd;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+        .a,.b{
+           background: white;
+           padding: 25px;
+           border-radius: 15px;
+           max-width: 400px;
+           margin: auto;
+        }
+        input{
+            padding: 12px;
+            border: 1px solid gray;
+            border-radius: 7px;
+        }
+        button{
+            padding: 12px;
+            background: #1565c0;
+            color: white;
+            border: none;
+            border-radius: 7px;
+        }
+        #result{
+            background: #eaf4ff;
+            padding: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>Student Result Checker</h2>
+        <input type="text" id="StudentName" placeholder="Enter Student Name">
+        <button onclick="check()">Check Result</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        let students=[{name: "Ali", marks: 95},{name: "Fahad", marks: 82},{name: "Ayyan", marks: 48,}];
+        function check(){
+            let name= document.getElementById("StudentName").value;
+            let found= students.find(function(student){
+                return student.name.toLowerCase()=== name.trim().toLowerCase();
+            });
+            if(found){
+                let status;
+                if(found.marks>=50){
+                    status= "Pass";
+                }
+                else{
+                    status= "Fail";
+                }
+                document.getElementById("result").innerHTML= 
+                "Name: " + found.name +
+                "<br>Marks: " + found.marks +
+                "<br>Result: " + status;
+            }
+            else{
+               document.getElementById("result").innerHTML= 
+               "Student Not Found";
+            }
+        } 
+    </script>
+    <br>
+    <br>
+    <div class="b">
+        <h2>Pizza Details</h2>
+        <p id="output"></p>
+    </div>
+    <script>
+        let pizza= {name: "Pizza", price: 1400, size: "Large",};
+        document.getElementById("output").innerHTML= 
+        "Name: " + pizza.name + "<br>" +
+        "Price: Rs." + pizza.price + "<br>" +
+        "Size: " + pizza.size;                
+    </script>
+</body>
+</html>
