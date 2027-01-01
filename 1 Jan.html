@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      body{
+        background: #fff3e0;
+        font-family: Arial;
+        text-align: center;
+        padding: 30px;
+      }
+      .a{
+        background: white;
+        padding: 25px;
+        margin: auto;
+        max-width: 400px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px #ccc;
+      }
+      input,button{
+        padding: 12px;
+        margin: 10px;
+        border-radius: 6px;
+      }
+      button{
+        background: #ef6c00;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🍔Restaurant Food Ordering System</h2>
+        <div id="menu"></div>
+        <input type="text" id="food" placeholder="Enter Food Name">
+        <button onclick="order()">Order Now</button>
+        <h3 id="result"></h3>  
+    </div>
+    <script>
+        let foods= [{name: "Pizza", price: 450},{name: "Burger", price: 250},{name:"Fries",price: 100},{name: "Sandwich",price: 300}];
+        let menu= "";
+        for(let i = 0 ; i < foods.length; i++){
+            menu += "<p>" + foods[i].name +
+                "- Rs. " + foods[i].price + "</p>";
+        }
+        document.getElementById("menu").innerHTML= menu;
+        function order(){
+            let choice= document.getElementById("food").value;
+            let  found= false;
+          for(let i= 0; i< foods.length; i++){
+            if(foods[i].name.toLowerCase()===choice.toLowerCase()){
+              document.getElementById("result").innerHTML= 
+              "Your " + foods[i].name + " costs Rs. " +  foods[i].price;
+               found= true;
+               break;
+            }
+          }
+          if(!found){
+            document.getElementById("result").innerHTML= 
+            "Sorry! Food Not Available";
+          }
+        }
+    </script>
+</body>
+</html>
+
