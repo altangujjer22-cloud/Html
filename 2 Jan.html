@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: lemonchiffon;
+            font-family: Arial;
+            text-align: center;
+        }
+        .a,.b{
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 12px;
+        }
+        input,button{
+            padding: 20px;
+            margin: 5px;
+        }
+        button{
+            background: lemonchiffon;
+            color: brown;
+            border: none;
+            cursor: pointer;
+        }
+        </style>
+</head>
+<body>
+    <div class="a">
+        <h2>🍕Favorite Food List</h2>
+        <input type="text" id="food" placeholder="Enter Your Favourite food">
+        <input type="number" id="price" placeholder="Enter Food Price">
+        <button onclick="add()">Add</button>
+        <h3 id="result"></h3>
+    </div>
+    <script>
+        let foods=[];
+        function add(){
+            let name= document.getElementById("food").value;
+            let price= Number(document.getElementById("price").value);
+             let item={name: name , price: price};
+             foods.push(item);
+             let output= "";
+           for(let i= 0; i < foods.length; i++){
+               output += foods[i].name + " Rs. " + foods[i].price + "<br>";
+           }  
+           document.getElementById("result").innerHTML= output;
+        }
+    </script>
+    <br>
+    <br>
+    <div class="b">
+        <h2>🐱 My Pet Profile</h2>
+        <button onclick="show()">Show Profile</button>
+        <p id="display"></p>
+    </div>
+    <script>
+        let pet= {name: "Leo", type: "dog", age: 5, color: "WHITE"};
+        function show(){
+            document.getElementById("display").innerHTML=
+            "Name: " + pet.name + "<br>" +
+            "Type: " + pet.type + "<br>" +
+            "Age: " + pet.age + "<br>" +
+            "Color: " + pet.color;                                    
+        }
+    </script>
+</body>
+</html>
